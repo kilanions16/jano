@@ -13,9 +13,17 @@
         <span>{{ $cartItems->count() }} items</span>
     </div>
 
+    {{-- Message de succès --}}
     @if (session('success'))
         <div class="cart-success">
             {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- Message d'erreur --}}
+    @if (session('error'))
+        <div class="cart-error">
+            {{ session('error') }}
         </div>
     @endif
 

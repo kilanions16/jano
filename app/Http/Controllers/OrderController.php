@@ -6,7 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
+use App\Models\Product;
 class OrderController extends Controller
 {
     // Afficher le formulaire de commande
@@ -42,6 +42,14 @@ class OrderController extends Controller
         if ($cartItems->isEmpty()) {
             return redirect()->route('cart.index');
         }
+        foreach ($cartItems as $item) {
+    $product = Product::findOrFail($item->id);
+
+    if ($product->stock < $item->pivot->quantity) {
+        return redirect()->route('cart.index')
+                         ->with('error', 'Insufficient stock for ' . $item->name);
+    }
+}
 
         DB::transaction(function () use ($validated, $cartItems) {
 
@@ -62,13 +70,20 @@ class OrderController extends Controller
             ]);
 
             foreach ($cartItems as $item) {
-                OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $item->id,
-                    'quantity' => $item->pivot->quantity,
-                    'price' => $item->price,
-                ]);
-            }
+
+    $product = Product::findOrFail($item->id);
+
+    // Enregistrer le produit dans la commande
+    OrderItem::create([
+        'order_id' => $order->id,
+        'product_id' => $item->id,
+        'quantity' => $item->pivot->quantity,
+        'price' => $item->price,
+    ]);
+
+    // Diminuer le stock
+    $product->decrement('stock', $item->pivot->quantity);
+}
 
             auth()->user()->cartItems()->detach();
         });
