@@ -1,0 +1,90 @@
+
+/* =================================
+   JANO - MINIMAL LUXURY
+   Design principal
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+/* Palette et variables globales */
+
+:root {
+    --color-cream: #F3EDE3;
+    --color-sand: #D8C5AA;
+    --color-taupe: #98765A;
+    --color-brown: #49372B;
+    --color-espresso: #29221D;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+/* Base */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-cream);
+    border-bottom: 1px solid rgba(73, 55, 43, 0.12);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-brown);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a,
+.nav-actions a {
+    text-decoration: none;
+    color: var(--color-espresso);
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-actions a:hover {
+    color: var(--color-taupe);
+}
+
+.account-btn {
+    padding: 12px 23px;
+    border: 1px solid var(--color-brown);
+    border-radius: 30px;
+}
